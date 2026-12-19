@@ -8,12 +8,6 @@ const AVAILABILITY_LABELS: Record<NonNullable<PlayerBriefing["availability"]>["s
   SUSPECTED_RECOVERY: "Returning from injury",
 };
 
-/** "an hour" or "90 minutes": how long before kick-off trading pauses. */
-function leadTime(kickoffAt: string, lockAt: string): string {
-  const minutes = Math.round((new Date(kickoffAt).getTime() - new Date(lockAt).getTime()) / 60_000);
-  return minutes === 60 ? "an hour" : `${minutes} minutes`;
-}
-
 /** "Trading pauses Sat 25 Oct at 14:00" for the trade ticket, or null with no match ahead. */
 export function pauseNotice(briefing: PlayerBriefing | null): string | null {
   const fixture = briefing?.next_fixture;
@@ -34,7 +28,6 @@ export function Briefing({ briefing }: { briefing: PlayerBriefing | null }) {
     <section aria-labelledby="briefing-title" className={`${panel} mt-5`}>
       <div className="border-b border-[#202630] px-4 py-4 md:px-6">
         <h2 id="briefing-title" className="text-base font-semibold">Before you trade</h2>
-        <p className="mt-1 text-[11px] text-[#77818e]">Fixtures, fitness and news. The market&apos;s bots read the same reports.</p>
       </div>
       <div className="grid gap-px bg-[#202630] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="space-y-4 bg-[#0e131a] p-4 md:p-6">
@@ -46,11 +39,6 @@ export function Briefing({ briefing }: { briefing: PlayerBriefing | null }) {
                 <p className="mt-1 text-xs text-[#9ba5b2]">
                   <time dateTime={fixture.kickoff_at}>{formatUkDay(fixture.kickoff_at)} · kick-off {formatUkTime(fixture.kickoff_at)}</time>
                   {" "}· {fixture.is_home ? "home" : "away"}
-                </p>
-                <p className={`mt-2 rounded-lg border px-3 py-2 text-[11px] leading-4 ${fixture.locked ? "border-[#f4bb55]/25 bg-[#f4bb55]/[0.06] text-[#f4d08a]" : "border-[#273241] text-[#aab3bd]"}`}>
-                  {fixture.locked
-                    ? `Trading paused at ${formatUkTime(fixture.lock_at)} and reopens once the match is over and settled.`
-                    : `Trading pauses at ${formatUkTime(fixture.lock_at)} on ${formatUkDay(fixture.lock_at)}, ${leadTime(fixture.kickoff_at, fixture.lock_at)} before kick-off, and reopens after full time.`}
                 </p>
               </>
             ) : <p className="mt-2 text-xs text-[#77818e]">No upcoming match in the fixture list.</p>}

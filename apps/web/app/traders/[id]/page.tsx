@@ -111,7 +111,7 @@ export default async function TraderPage({ params }: PageProps) {
           </article>
         </div>
 
-        <p className="mt-4 text-center text-[11px] text-[#555f6b]">Stockball uses virtual cash. Only display names, holdings, and trades are public.</p>
+        <p className="mt-4 text-center text-[11px] text-[#555f6b]">Only display names, holdings and trades are public.</p>
       </section>
     </Shell>
   );

@@ -248,7 +248,7 @@ export default async function LeaderboardPage({ searchParams }: PageProps) {
         )}
 
         <p className="mx-auto mt-10 max-w-[64ch] text-center text-[11px] leading-relaxed text-[#56616d]">
-          Ranked by return: net worth compared with the capital each trader was given (starting cash, top-ups and any shares issued to them), so more cash never means a higher rank. Net worth = virtual cash + (shares held × current share price). Stockball uses virtual cash only; standings are not investment returns.
+          Ranked by return on the cash each trader was given, so more cash never means a higher rank.
         </p>
       </section>
     </Shell>

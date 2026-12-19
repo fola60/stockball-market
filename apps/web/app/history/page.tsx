@@ -40,7 +40,6 @@ export default async function HistoryPage({ searchParams }: PageProps) {
       <section className="mx-auto w-full max-w-[1100px] min-w-0 px-3 py-6 md:px-7">
         <div className="mb-6">
           <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.03em] md:text-[34px]">Trade history</h1>
-          <p className="mt-2 text-sm font-medium text-[#8d97a3]">Every order you have filled, newest first. Totals include the trading fee.</p>
         </div>
 
         <article className={panel}>
