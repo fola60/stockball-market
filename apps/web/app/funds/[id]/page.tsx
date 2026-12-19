@@ -24,18 +24,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 function PausedBanner({ fund }: { fund: IndexFundDetail }) {
   const matchDay = fund.freeze_reason === "MATCH_DAY";
   return (
-    <div role="status" className="mb-5 flex items-start gap-3 rounded-xl border border-[#f4bb55]/25 bg-[#f4bb55]/[0.06] p-4">
-      <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg bg-[#f4bb55]/15 text-[#f4bb55]" aria-hidden="true">
+    <div role="status" className="mb-5 flex items-center gap-3 rounded-xl border border-[#f4bb55]/25 bg-[#f4bb55]/[0.06] p-4">
+      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-[#f4bb55]/15 text-[#f4bb55]" aria-hidden="true">
         <svg viewBox="0 0 20 20" className="size-4" fill="none"><rect x="5" y="9" width="10" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.6"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
       </span>
-      <div>
-        <p className="text-sm font-semibold text-[#f7d58f]">{matchDay ? "Trading paused for match day" : "Trading paused"}</p>
-        <p className="mt-1 text-xs leading-5 text-[#c9b27f]">
-          {matchDay
-            ? "Players in this fund are paused for their match. A unit trades as a whole, so the fund reopens once the match has been settled."
-            : "A player in this fund is paused. A unit trades as a whole, so the fund reopens when every player can trade again."}
-        </p>
-      </div>
+      <p className="text-sm font-semibold text-[#f7d58f]">{matchDay ? "Trading paused for match day" : "Trading paused"}</p>
     </div>
   );
 }
@@ -49,7 +42,7 @@ function BasketChangeRow({ change }: { change: BasketChange }) {
       <time dateTime={change.created_at} className="text-[11px] text-[#77818e]">{new Date(change.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</time>
       <p className="min-w-0 text-xs leading-5 text-[#c5ccd4]">
         {delisting ? (
-          <><strong className="font-semibold text-white">{names(change.removed)}</strong> left the league and was bought out; the fund holds that value as cash until its next rebalance.</>
+          <><span className="text-[#f16d73]">Left</span> <strong className="font-semibold text-white">{names(change.removed)}</strong> · bought out</>
         ) : (
           <>
             {change.added.length > 0 && <><span className="text-[#35d07f]">Joined</span> <strong className="font-semibold text-white">{names(change.added)}</strong>{change.removed.length > 0 ? ". " : ""}</>}
@@ -100,7 +93,6 @@ export default async function FundPage({ params }: PageProps) {
               </div>
               <h1 className="text-3xl font-semibold leading-tight tracking-[-0.03em] md:text-[42px]">{fund.display_name}</h1>
               <p className="mt-2 break-all text-[11px] font-medium text-[#818b97]">{fund.symbol}</p>
-              {fund.description && <p className="mt-3 max-w-[60ch] text-sm leading-6 text-[#b4bdc8]">{fund.description}</p>}
             </div>
           </div>
           <div className="md:text-right">
@@ -115,7 +107,6 @@ export default async function FundPage({ params }: PageProps) {
           <section aria-labelledby="price-history-title" className={panel}>
             <div className="flex items-center justify-between border-b border-[#202630] px-4 py-4 md:px-5">
               <h2 id="price-history-title" className="text-base font-semibold">Unit price history</h2>
-              <span className="text-[11px] font-medium text-[#818b97]">History loads by range</span>
             </div>
             <PriceChart instrumentId={fund.id} history={history} currentPrice={price} currentTimestamp={fund.updated_at} />
           </section>
@@ -137,23 +128,19 @@ export default async function FundPage({ params }: PageProps) {
         <section aria-labelledby="squad-profile-title" className={`${panel} mt-5`}>
           <div className="border-b border-[#202630] px-4 py-5 md:px-6">
             <h2 id="squad-profile-title" className="text-xl font-semibold tracking-[-0.02em]">{team ? "Squad profile" : "Fund profile"}</h2>
-            <p className="mt-1.5 max-w-[70ch] text-[11px] leading-5 text-[#77818e]">Each player is ranked against their own position, then the scores are averaged, weighted by each player&apos;s share of a unit. Shot stopping counts only the keepers.</p>
           </div>
           {fund.profile && fund.profile.radar_axes.length > 0 ? (
             <div className="min-w-0 px-2 py-5 sm:px-6 md:py-7">
               <RadarChart axes={fund.profile.radar_axes} />
             </div>
           ) : (
-            <div className="px-5 py-12 text-center"><p className="text-sm font-semibold">No squad statistics available</p><p className="mt-2 text-xs text-[#77818e]">The profile appears once this season&apos;s player statistics are collected.</p></div>
+            <div className="px-5 py-12 text-center"><p className="text-sm font-semibold">No squad statistics available</p></div>
           )}
         </section>
 
         <section aria-labelledby="basket-title" className={`${panel} mt-5`}>
           <div className="border-b border-[#202630] px-4 py-5 md:px-6">
             <h2 id="basket-title" className="text-xl font-semibold tracking-[-0.02em]">What one unit holds</h2>
-            <p className="mt-1.5 text-[11px] text-[#77818e]">{fund.weighting === "EQUAL_VALUE"
-              ? "Every player is given the same value at each rebalance; weights drift with prices in between."
-              : "Every player holds the same number of shares, so weight is each player\u2019s share of the unit price."}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] border-collapse text-left text-[11px]">
@@ -188,7 +175,7 @@ export default async function FundPage({ params }: PageProps) {
                 ))}
                 {Number(fund.cash_per_unit) >= 0.005 && (
                   <tr className="border-t border-[#202630] text-[#9ba5b2]">
-                    <td className="py-2.5 pl-[18px]"><strong className="font-semibold text-white">Cash</strong><small className="mt-1 block text-[10px] text-[#818b97]">From buyouts, spent at the next rebalance</small></td>
+                    <td className="py-2.5 pl-[18px]"><strong className="font-semibold text-white">Cash</strong></td>
                     <td className="px-2 py-2.5 text-right">—</td>
                     <td className="px-2 py-2.5 text-right tabular-nums slashed-zero">{formatCurrency(fund.cash_per_unit)}</td>
                     <td className="px-2 py-2.5 text-right">—</td>
@@ -203,7 +190,6 @@ export default async function FundPage({ params }: PageProps) {
         <section aria-labelledby="basket-changes-title" className={`${panel} mt-5`}>
           <div className="border-b border-[#202630] px-4 py-5 md:px-6">
             <h2 id="basket-changes-title" className="text-xl font-semibold tracking-[-0.02em]">{team ? "Squad changes" : "Basket changes"}</h2>
-            <p className="mt-1.5 max-w-[70ch] text-[11px] leading-5 text-[#77818e]">{team ? "Each day the fund is checked against the club\u2019s current players." : `${cadence === "Daily" ? "Each day" : cadence === "Weekly" ? "Each week" : cadence === "Monthly" ? "Each month" : cadence} the fund is checked against its rule.`} Joiners are bought and leavers sold with the same money, so a unit keeps its value apart from the cost of the trades.</p>
           </div>
           {fund.basket_changes.length > 0 ? (
             <ul className="divide-y divide-[#202630] px-4 md:px-6">{fund.basket_changes.map((change) => <BasketChangeRow key={`${change.created_at}-${change.kind}`} change={change} />)}</ul>

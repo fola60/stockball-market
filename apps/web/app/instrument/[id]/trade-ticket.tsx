@@ -150,10 +150,9 @@ export function TradeTicket(props: Props) {
     return (
       <section aria-labelledby="trade-title" className="rounded-xl border border-[#273241] bg-[#0e131a] p-5">
         <div className="flex items-start justify-between gap-4">
-          <div><h2 id="trade-title" className="text-lg font-semibold">Trade {props.playerName}</h2><p className="mt-1 text-[11px] text-[#77818e]">Immediate virtual-market order</p></div>
+          <div><h2 id="trade-title" className="text-lg font-semibold">Trade {props.playerName}</h2></div>
           <span className={`rounded-md px-2 py-1 text-[11px] font-bold ${active ? "bg-[#35d07f]/10 text-[#5ee09a]" : "bg-[#f4bb55]/10 text-[#f4bb55]"}`}>{props.status}</span>
         </div>
-        <p className="mt-5 text-xs leading-5 text-[#8d97a3]">Sign in to review live buy and sell quotes, then trade with virtual cash.</p>
         <AuthTrigger className="mt-5 h-11 w-full rounded-lg bg-[#8fb5ff] text-xs font-extrabold text-[#080b10] hover:bg-[#a9c6ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8fb5ff] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0e131a]">Sign in to trade</AuthTrigger>
         <AuthTrigger mode="register" className="mt-3 h-10 w-full rounded-lg border border-[#2a3441] text-xs font-bold text-[#aab3bd] hover:border-[#46566b] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8fb5ff]">Create an account</AuthTrigger>
       </section>
@@ -163,11 +162,10 @@ export function TradeTicket(props: Props) {
   return (
     <section aria-labelledby="trade-title" className="rounded-xl border border-[#273241] bg-[#0e131a] p-5">
       <div className="flex items-start justify-between gap-4">
-        <div><h2 id="trade-title" className="text-lg font-semibold">Trade {props.playerName}</h2><p className="mt-1 text-[11px] text-[#77818e]">Immediate virtual-market order</p></div>
+        <div><h2 id="trade-title" className="text-lg font-semibold">Trade {props.playerName}</h2></div>
         <span className={`rounded-md px-2 py-1 text-[11px] font-bold ${active ? "bg-[#35d07f]/10 text-[#5ee09a]" : "bg-[#f4bb55]/10 text-[#f4bb55]"}`}>{props.status}</span>
       </div>
       {active && props.notice && <p className="mt-4 rounded-lg border border-[#273241] px-3 py-2.5 text-[11px] leading-5 text-[#aab3bd]">{props.notice}</p>}
-      {!active && <p className="mt-4 rounded-lg border border-[#f4bb55]/25 bg-[#f4bb55]/[0.06] px-3 py-2.5 text-[11px] leading-5 text-[#f4d08a]">{props.kind === "fund" ? "Trading is paused while any player in this fund is paused. Orders reopen automatically when they all trade again." : "Trading is paused for this player. Orders reopen automatically when the freeze ends."}</p>}
 
       <div className="mt-5 grid grid-cols-2 rounded-lg border border-[#273241] bg-[#090d12] p-1">
         {(["BUY", "SELL"] as const).map((value) => (
@@ -175,7 +173,7 @@ export function TradeTicket(props: Props) {
         ))}
       </div>
 
-      {!active ? <p className="mt-4 rounded-lg border border-[#f4bb55]/25 bg-[#f4bb55]/[0.06] px-3 py-3 text-xs leading-5 text-[#e3bd75]">Trading is paused for this {subject}. You can return when the market is active.</p> : (
+      {active && (
         <form onSubmit={requestQuote} className="mt-5">
           <div className="flex items-end justify-between gap-3"><label htmlFor="cash-amount" className="text-xs font-semibold text-[#aab3bd]">Amount</label><span className="text-[11px] text-[#77818e]">{side === "BUY" ? "Available" : "Position value"} {formatCurrency(availableAmount)}</span></div>
           <div className="relative mt-2">
@@ -200,9 +198,9 @@ export function TradeTicket(props: Props) {
                 <Row label={side === "BUY" ? "Cost of shares" : "Sale value"} value={formatCurrency(quote.gross_amount)} />
                 <Row label={`Trading fee (${feePercent(quote)})`} value={formatCurrency(quote.fee_amount)} />
                 <Row label={side === "BUY" ? "Total to pay" : "You receive"} value={formatCurrency(quote.cash_amount)} />
+                <Row label={side === "BUY" ? "Most you'll pay" : "Least you'll receive"} value={formatCurrency(cashLimit(quote, side, cashBalance))} />
                 <Row label="Cash after order" value={formatCurrency(quote.cash_balance_after)} />
               </dl>
-              <p className="mt-3 text-[11px] leading-4 text-[#687380]">{side === "BUY" ? `If the price rises before you confirm, the order still fills up to ${formatCurrency(cashLimit(quote, side, cashBalance))} in total. Beyond that it is cancelled and nothing is charged.` : `If the price falls before you confirm, the order still fills down to ${formatCurrency(cashLimit(quote, side, cashBalance))}. Below that it is cancelled and nothing is sold.`}</p>
             </div>
           )}
 

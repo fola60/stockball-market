@@ -50,11 +50,7 @@ export function AuthForm({ initialMode = "login", onSuccess, compact = false }: 
           <h1 className="text-[30px] font-semibold tracking-[-0.03em] text-white">
             {mode === "login" ? "Return to the market" : "Enter the market"}
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[#8d97a3]">
-            {mode === "login"
-              ? "Sign in to trade player shares and manage your virtual portfolio."
-              : "Create an account with £100,000 in virtual buying power."}
-          </p>
+          {mode !== "login" && <p className="mt-3 text-sm leading-relaxed text-[#8d97a3]">Create an account with £100,000 in virtual buying power.</p>}
         </div>
       </div>
 
@@ -97,7 +93,7 @@ export function AuthForm({ initialMode = "login", onSuccess, compact = false }: 
       </form>
 
       <p className="mt-6 text-center text-xs leading-relaxed text-[#687380]">
-        Stockball uses virtual cash only. Player-share prices move through simulated buying and selling.
+        Stockball uses virtual cash only.
       </p>
     </div>
   );

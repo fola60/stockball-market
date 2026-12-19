@@ -178,7 +178,6 @@ export function PriceChart({
           <strong className={`block text-sm font-semibold tabular-nums slashed-zero ${positive ? "text-[#35d07f]" : "text-[#f16d73]"}`}>
             {formatCurrency(endPrice - startPrice)} · {formatChange(selectedChange)}
           </strong>
-          <span className="mt-1 block text-[11px] font-medium text-[#77818e]">Across the selected {selectedRange.toLowerCase()} range</span>
         </div>
         {activePoint && (
           <p className="text-right text-[11px] leading-5 text-[#77818e]" aria-live="polite">

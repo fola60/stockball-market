@@ -42,7 +42,6 @@ export default async function PortfolioPage() {
               <svg viewBox="0 0 24 24" className="size-6" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" strokeWidth="1.7"/><path d="M7 10h10M7 14h6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"/></svg>
             </div>
             <h1 className="mt-5 text-2xl font-semibold tracking-[-0.025em]">Your portfolio starts here</h1>
-            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-[#8d97a3]">Browse every player stock without an account. Sign in when you are ready to trade with virtual cash and track your holdings.</p>
             <div className="mx-auto mt-7 grid max-w-xs gap-3 sm:grid-cols-2">
               <AuthTrigger className="h-11 rounded-lg bg-[#8fb5ff] px-5 text-xs font-extrabold text-[#080b10] hover:bg-[#a9c6ff] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8fb5ff]">Sign in</AuthTrigger>
               <AuthTrigger mode="register" className="h-11 rounded-lg border border-[#2a3441] px-5 text-xs font-bold text-[#c4cbd3] hover:border-[#46566b] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8fb5ff]">Create account</AuthTrigger>
@@ -162,7 +161,6 @@ export default async function PortfolioPage() {
             ) : (
               <div className="border-t border-[#202832] px-5 py-14 text-center">
                 <p className="text-base font-semibold text-white">No player stocks yet</p>
-                <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-[#7f8995]">Your database-backed portfolio is ready. Explore the market to make its first virtual trade.</p>
                 <Link href="/" className="mt-5 inline-flex h-9 items-center rounded-lg bg-[#8fb5ff] px-4 text-[11px] font-extrabold text-[#080b10]">Explore player stocks</Link>
               </div>
             )}
@@ -186,8 +184,6 @@ export default async function PortfolioPage() {
             return <div key={trade.id} className="grid grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 py-3"><span className={`grid size-8 place-items-center rounded-full text-xs ${bought ? "bg-[#35d07f]/10 text-[#35d07f]" : "bg-[#f16d73]/10 text-[#f16d73]"}`}>{bought ? "↗" : "↘"}</span><p className="min-w-0"><strong className="block truncate text-[11px]">{bought ? "Bought" : "Sold"} {Number(trade.shares).toLocaleString("en-GB", { maximumFractionDigits: 4 })} {trade.player_name}</strong><small className="mt-1 block text-[11px] text-[#65707d]"><time dateTime={trade.executed_at}>{new Date(trade.executed_at).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time> · {formatCurrency(trade.execution_price)} per share{Number(trade.fee_amount) > 0 ? ` · ${formatCurrency(trade.fee_amount)} fee` : ""}</small></p><strong className="font-mono text-[11px]">{formatCurrency(bought ? Number(trade.gross_amount) + Number(trade.fee_amount) : Number(trade.gross_amount) - Number(trade.fee_amount))}</strong></div>;
           })}</div> : <p className="mt-4 border-t border-[#202832] pt-5 text-xs text-[#77818e]">No trades have been recorded for this account.</p>}
         </article>
-
-        <p className="mt-4 text-center text-[11px] text-[#555f6b]">Stockball uses virtual cash. Balances, positions, and trades are read from the live Stockball database.</p>
       </section>
     </Shell>
   );
